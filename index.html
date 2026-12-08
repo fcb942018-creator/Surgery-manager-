@@ -231,3 +231,122 @@ $("langBtn").onclick=()=>{english=!english;document.documentElement.lang=english
 db.auth.onAuthStateChange((_event,session)=>{if(!session&&currentUser){currentUser=null;location.reload()}});
 boot();
 </script></body></html>
+
+<!-- احذف زر المرضى من القائمة -->
+<nav class="main-nav">
+  <button class="active" data-page="dashboard">الرئيسية</button>
+  <button data-page="preparation">تحضير العمليات</button>
+  <button data-page="appointments">مواعيد العمليات</button>
+  <button data-page="history">سجل العمليات</button>
+  <button data-page="waiting">قائمة الانتظار</button>
+</nav>
+
+<!-- داخل نموذج العملية: اختيار المريض وإضافة مريض جديد -->
+<div class="field span2">
+  <label>اسم المريض *</label>
+  <div class="row">
+    <select id="prepPatient" name="patient_id" required style="flex:1">
+      <option value="">اختر المريض</option>
+      ${patients.map(p=>`
+        <option value="${p.id}">
+          ${esc(p.full_name)} — ${esc(p.phone||"")}
+        </option>
+      `).join("")}
+    </select>
+    <button type="button" class="secondary"
+      onclick="toggleQuickPatient()">
+      ＋ مريض جديد
+    </button>
+  </div>
+</div>
+
+<div id="quickPatientPanel" class="field span2 hidden">
+  <strong>إضافة مريض جديد</strong>
+  <div class="form-grid">
+    <div class="field span2">
+      <label>اسم المريض *</label>
+      <input id="quickPatientName" placeholder="الاسم الكامل">
+    </div>
+    <div class="field">
+      <label>رقم الهاتف</label>
+      <input id="quickPatientPhone" type="tel">
+    </div>
+    <div class="field">
+      <label>تاريخ الميلاد</label>
+      <input id="quickPatientDob" type="date">
+    </div>
+    <div class="field">
+      <label>الجنس</label>
+      <select id="quickPatientGender">
+        <option value="">—</option>
+        <option>ذكر</option>
+        <option>أنثى</option>
+      </select>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" onclick="saveQuickPatient()">
+      حفظ واختيار المريض
+    </button>
+    <button type="button" class="secondary"
+      onclick="toggleQuickPatient(false)">إلغاء</button>
+  </div>
+</div>
+
+<script>
+function toggleQuickPatient(show){
+  const panel=document.getElementById("quickPatientPanel");
+  if(!panel)return;
+  panel.classList.toggle(
+    "hidden",
+    show===undefined
+      ? !panel.classList.contains("hidden")
+      : !show
+  );
+}
+
+async function saveQuickPatient(){
+  const full_name=document.getElementById("quickPatientName").value.trim();
+
+  if(!full_name){
+    alert("يرجى إدخال اسم المريض");
+    return;
+  }
+
+  const obj={
+    clinic_id:clinicId,
+    full_name,
+    phone:document.getElementById("quickPatientPhone").value.trim()||null,
+    date_of_birth:document.getElementById("quickPatientDob").value||null,
+    gender:document.getElementById("quickPatientGender").value||null
+  };
+
+  const {data,error}=await db
+    .from("patients")
+    .insert(obj)
+    .select()
+    .single();
+
+  if(error){
+    alert("تعذر حفظ المريض: "+error.message);
+    return;
+  }
+
+  patients.unshift(data);
+
+  const select=document.getElementById("prepPatient");
+  const option=document.createElement("option");
+
+  option.value=data.id;
+  option.textContent=data.full_name+" — "+(data.phone||"");
+
+  select.appendChild(option);
+  select.value=data.id;
+
+  document.getElementById("prepAge").value=calcAge(data.date_of_birth);
+  document.getElementById("prepPhone").value=data.phone||"";
+
+  toggleQuickPatient(false);
+  alert("تمت إضافة المريض واختياره للعملية");
+}
+</script>
