@@ -7,9 +7,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#102b46;--blue:#176b87;--teal:#1a9a91;--bg:#f3f6f9;--ink:#172b3a;--muted:#6b7c8b;--line:#e2e9ef;--white:#fff;--red:#c84b54;--amber:#b7791f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700}button.secondary{background:#e9f0f5;color:var(--navy)}button.danger{background:#fff0f0;color:#a8323d}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#fff;padding:22px 16px}.brand{font-size:21px;font-weight:800;margin:8px 8px 4px}.brand-sub{font-size:12px;color:#b8cbd8;margin:0 8px 28px}.nav{display:grid;gap:7px}.nav button{background:transparent;text-align:right;color:#d8e5ee;font-weight:500}.nav button.active,.nav button:hover{background:#214661;color:white}.side-foot{margin-top:35px;border-top:1px solid #35536a;padding-top:16px}.main{min-width:0}.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:12px}.topbar h1{font-size:19px;margin:0}.content{padding:24px;max-width:1500px;margin:auto}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.toolbar input{max-width:330px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.stat .n{font-size:28px;font-weight:800;margin:9px 0 3px}.stat .label{font-size:13px;color:var(--muted)}.panel{margin-top:18px}.panel h2{font-size:16px;margin:0 0 14px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{color:var(--muted);font-weight:700;background:#fafcfd}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf3f5;color:#176b87;font-size:11px}.badge.done{background:#e8f7ef;color:#18794e}.badge.cancel{background:#fff0f0;color:#a8323d}.badge.wait{background:#fff6e6;color:#946200}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #d8e2e9;border-radius:9px;padding:10px;background:white;color:var(--ink);min-width:0}.field textarea{min-height:76px;resize:vertical}.span2{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.modal-back{position:fixed;inset:0;background:#071a2c88;display:grid;place-items:center;padding:16px;z-index:5}.modal{background:white;border-radius:16px;width:min(700px,100%);max-height:92vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{margin:0;font-size:18px}.notice{padding:11px 13px;border-radius:10px;background:#edf6fa;color:#24546c;font-size:13px;margin:12px 0}.error{background:#fff0f0;color:#9e3038}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:white;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #102b4612}.login-card h1{margin:0 0 6px}.login-card .field{margin-top:14px}.empty{text-align:center;padding:28px;color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.grow{flex:1}.ltr{direction:ltr;text-align:left}.lang{font-size:12px}.mobile-menu{display:none}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{display:none}.sidebar.open{display:block;position:fixed;inset:0 auto 0 0;width:260px;z-index:6;box-shadow:0 0 0 100vmax #06182766}.mobile-menu{display:inline-block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:15px}.topbar{padding:0 14px}}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat .n{font-size:23px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.topbar h1{font-size:16px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700}button.secondary{background:#e9f0f5;color:var(--navy)}button.danger{background:#fff0f0;color:#a8323d}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.app-shell{min-height:100vh;background:var(--bg)}.app-header{min-height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 24px}.brand{font-size:23px;font-weight:800;color:var(--navy)}.brand-sub{font-size:12px;color:var(--muted);margin-top:4px}.header-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.logout-btn{background:#e8f3ef;color:#367d69}.welcome-strip{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}.welcome-strip strong{font-size:19px}.main-nav{display:flex;gap:9px;align-items:center;padding:12px 24px;background:#f8faf9;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.main-nav button{background:#fff;color:var(--ink);border:1px solid var(--line);min-width:max-content}.main-nav button.active,.main-nav button:hover{background:#39836f;color:#fff;border-color:#39836f}.main{min-width:0}.content{padding:22px;max-width:1500px;margin:auto}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.toolbar input{max-width:330px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.stat .n{font-size:28px;font-weight:800;margin:9px 0 3px}.stat .label{font-size:13px;color:var(--muted)}.panel{margin-top:18px}.panel h2{font-size:16px;margin:0 0 14px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{color:var(--muted);font-weight:700;background:#fafcfd}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf3f5;color:#176b87;font-size:11px}.badge.done{background:#e8f7ef;color:#18794e}.badge.cancel{background:#fff0f0;color:#a8323d}.badge.wait{background:#fff6e6;color:#946200}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #d8e2e9;border-radius:9px;padding:10px;background:white;color:var(--ink);min-width:0}.field textarea{min-height:76px;resize:vertical}.span2{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.prep-tabs{display:flex;gap:9px;overflow-x:auto;padding:4px 0 10px}.prep-tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);white-space:nowrap}.prep-tabs button.active{background:#39836f;color:#fff;border-color:#39836f}.field input[readonly]{background:#f4f7f6;color:#64756f}.modal-back{position:fixed;inset:0;background:#071a2c88;display:grid;place-items:center;padding:16px;z-index:5}.modal{background:white;border-radius:16px;width:min(700px,100%);max-height:92vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{margin:0;font-size:18px}.notice{padding:11px 13px;border-radius:10px;background:#edf6fa;color:#24546c;font-size:13px;margin:12px 0}.error{background:#fff0f0;color:#9e3038}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:white;padding:28px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #102b4612}.login-card h1{margin:0 0 6px}.login-card .field{margin-top:14px}.empty{text-align:center;padding:28px;color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.grow{flex:1}.ltr{direction:ltr;text-align:left}.lang{font-size:12px}.mobile-menu{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:15px}.topbar{padding:0 14px}}
+@media(max-width:560px){.app-header{padding:12px 14px;align-items:flex-start;flex-direction:column}.welcome-strip{padding:12px 14px}.main-nav{padding:10px 12px}.content{padding:13px}.grid{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat .n{font-size:23px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.topbar h1{font-size:16px}}
 </style></head>
 <body>
 <div id="loginView" class="login">
@@ -24,22 +24,21 @@
   <p class="small muted">استخدم البريد وكلمة المرور اللذين أنشأتهما في Supabase Authentication.</p>
  </div>
 </div>
-<div id="appView" class="shell hidden">
- <aside id="sidebar" class="sidebar">
-  <div class="brand">🏥 Surgery Manager</div><div class="brand-sub">Surgical Clinic Management</div>
-  <nav class="nav">
-   <button class="active" data-page="dashboard">▦　لوحة التحكم</button>
-   <button data-page="appointments">▣　مواعيد العمليات</button>
-   <button data-page="patients">♙　المرضى</button>
-   <button data-page="history">◷　سجل العمليات</button>
-   <button data-page="waiting">◉　قائمة الانتظار</button>
-  </nav>
-  <div class="side-foot"><div id="userLabel" class="small"></div><div id="roleLabel" class="small muted" style="margin:6px 0 14px"></div><button id="logoutBtn" class="secondary" style="width:100%">تسجيل الخروج</button></div>
- </aside>
- <main class="main">
-  <header class="topbar"><div class="row"><button id="menuBtn" class="secondary mobile-menu">☰</button><h1 id="pageTitle">لوحة التحكم</h1></div><div class="row"><span id="clinicLabel" class="small muted"></span><button id="langBtn" class="secondary lang">English</button></div></header>
-  <section id="content" class="content"></section>
- </main>
+<div id="appView" class="app-shell hidden">
+ <header class="app-header">
+  <div class="brand-area"><div class="brand">🏥 Surgery Manager</div><div class="brand-sub">إدارة العيادة والعمليات الجراحية</div></div>
+  <div class="header-tools"><span id="clinicLabel" class="small muted"></span><button id="langBtn" class="secondary lang">English</button><button id="logoutBtn" class="logout-btn">تسجيل الخروج</button></div>
+ </header>
+ <div class="welcome-strip"><div><strong id="pageTitle">لوحة التحكم</strong><div id="userLabel" class="small muted"></div></div><div id="roleLabel" class="small muted"></div></div>
+ <nav class="main-nav">
+  <button class="active" data-page="dashboard">الرئيسية</button>
+  <button data-page="preparation">تحضير العمليات</button>
+  <button data-page="appointments">مواعيد العمليات</button>
+  <button data-page="patients">المرضى</button>
+  <button data-page="history">سجل العمليات</button>
+  <button data-page="waiting">قائمة الانتظار</button>
+ </nav>
+ <main class="main"><section id="content" class="content"></section></main>
 </div>
 <div id="modalRoot"></div>
 <script>
@@ -74,11 +73,11 @@ async function refresh(){
  if(p.error) alert("Patients: "+p.error.message); else patients=p.data||[];
  if(s.error) alert("Surgeries: "+s.error.message); else surgeries=s.data||[];
 }
-const titles={dashboard:"لوحة التحكم",appointments:"مواعيد العمليات",patients:"المرضى",history:"سجل العمليات",waiting:"قائمة الانتظار"};
+const titles={dashboard:"لوحة التحكم",preparation:"تحضير العمليات",appointments:"مواعيد العمليات",patients:"المرضى",history:"سجل العمليات",waiting:"قائمة الانتظار"};
 function render(){
  $("pageTitle").textContent=titles[page];
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="dashboard") dashboard(); if(page==="patients") patientPage(); if(page==="appointments") surgeryPage(false); if(page==="history") historyPage(); if(page==="waiting") surgeryPage(true);
+ document.querySelectorAll(".main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="dashboard") dashboard(); if(page==="preparation") preparationPage(); if(page==="patients") patientPage(); if(page==="appointments") surgeryPage(false); if(page==="history") historyPage(); if(page==="waiting") surgeryPage(true);
 }
 function dashboard(){
  const today=new Date().toDateString(), todayCount=surgeries.filter(x=>x.scheduled_at&&new Date(x.scheduled_at).toDateString()===today).length;
@@ -108,31 +107,97 @@ function patientFields(p={}){return `<form id="patientForm"><div class="form-gri
 function openPatient(p=null){modal(p?"تعديل ملف المريض":"إضافة مريض",patientFields(p||{}));$("patientForm").onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;let q=p?db.from("patients").update(obj).eq("id",p.id):db.from("patients").insert(obj);const {error}=await q;if(error)return alert(error.message);closeModal();await refresh();render()}}
 function editPatient(id){openPatient(patients.find(p=>p.id===id))}
 function surgeryPage(waiting){const rows=waiting?surgeries.filter(x=>x.status==="waiting"):surgeries.filter(x=>x.status!=="completed"&&x.status!=="cancelled");$("content").innerHTML=`<div class="toolbar"><button onclick="openSurgery()">＋ إضافة موعد عملية</button><select id="statusFilter"><option value="">كل الحالات</option>${["waiting","scheduled","confirmed","completed","cancelled"].map(s=>`<option value="${s}">${statusLabel(s)}</option>`).join("")}</select></div><div class="panel"><h2>${waiting?"قائمة انتظار العمليات":"جدول العمليات"}</h2><div id="surgeryTable">${tableSurgeries(rows)}</div></div>`;$("statusFilter").addEventListener("change",e=>{$("surgeryTable").innerHTML=tableSurgeries((waiting?surgeries.filter(x=>x.status==="waiting"):surgeries).filter(x=>!e.target.value||x.status===e.target.value))})}
+
+function calcAge(dob){
+ if(!dob) return "—";
+ const d=new Date(dob+"T00:00:00"), now=new Date();
+ let age=now.getFullYear()-d.getFullYear();
+ if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate())) age--;
+ return age>=0?age+" سنة":"—";
+}
+function prepStatusLabel(status){
+ if(status==="waiting") return "قيد التحضير";
+ if(status==="confirmed"||status==="scheduled") return "موعد مؤكد";
+ if(status==="cancelled") return "ملغاة";
+ return statusLabel(status);
+}
+function preparationPage(){
+ const preparing=surgeries.filter(x=>x.status==="waiting");
+ const confirmed=surgeries.filter(x=>["confirmed","scheduled"].includes(x.status));
+ const cancelled=surgeries.filter(x=>x.status==="cancelled");
+ $("content").innerHTML=`
+ <div class="toolbar"><button onclick="openSurgery()">＋ إضافة تحضير عملية</button></div>
+ <div class="prep-tabs">
+  <button class="active" data-prep-tab="waiting">قيد التحضير (${preparing.length})</button>
+  <button data-prep-tab="confirmed">مواعيد مؤكدة (${confirmed.length})</button>
+  <button data-prep-tab="cancelled">ملغاة (${cancelled.length})</button>
+ </div>
+ <div class="panel"><div id="prepTable">${preparationTable(preparing)}</div></div>`;
+ document.querySelectorAll("[data-prep-tab]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-prep-tab]").forEach(x=>x.classList.toggle("active",x===b));
+  const list=b.dataset.prepTab==="waiting"?preparing:b.dataset.prepTab==="confirmed"?confirmed:cancelled;
+  $("prepTable").innerHTML=preparationTable(list);
+ }));
+}
+function preparationTable(rows){
+ if(!rows.length) return `<div class="empty">لا توجد عمليات في هذا القسم</div>`;
+ return `<div class="table-wrap"><table><thead><tr><th>المريض</th><th>العمر</th><th>نوع العملية</th><th>الأخصائي</th><th>الموعد</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
+ ${rows.map(x=>{const p=patients.find(y=>y.id===x.patient_id)||{};return `<tr>
+ <td>${esc(p.full_name||x.patients?.full_name||"—")}</td><td>${calcAge(p.date_of_birth)}</td><td>${esc(x.procedure_name||"—")}</td>
+ <td>${esc(x.specialist_name||x.surgeon_name||"—")}</td>
+ <td>${fmt(x.scheduled_at)}</td><td><span class="badge ${statusClass(x.status)}">${prepStatusLabel(x.status)}</span></td>
+ <td><button class="secondary" onclick="editSurgery('${x.id}')">فتح التقرير</button></td></tr>`}).join("")}
+ </tbody></table></div>`;
+}
+
 function historyPage(){const rows=surgeries.filter(x=>["completed","cancelled"].includes(x.status));$("content").innerHTML=`<div class="panel"><h2>العمليات السابقة (${rows.length})</h2>${tableSurgeries(rows)}</div>`}
-function surgeryFields(s={}){return `<form id="surgeryForm"><div class="form-grid">
- <div class="field span2"><label>المريض *</label><select name="patient_id" required><option value="">اختر المريض</option>${patients.map(p=>`<option value="${p.id}" ${s.patient_id===p.id?"selected":""}>${esc(p.full_name)} — ${esc(p.phone||"")}</option>`).join("")}</select></div>
- <div class="field span2"><label>اسم العملية *</label><input name="procedure_name" required value="${esc(s.procedure_name||"")}" placeholder="مثال: Ureteroscopy"></div>
- <div class="field"><label>التشخيص</label><input name="diagnosis" value="${esc(s.diagnosis||"")}"></div>
- <div class="field"><label>اسم الجراح</label><input name="surgeon_name" value="${esc(s.surgeon_name||"")}"></div>
+function surgeryFields(s={}){
+ const selectedPatient=patients.find(p=>p.id===s.patient_id)||{};
+ return `<form id="surgeryForm"><div class="form-grid">
+ <div class="field span2"><label>اسم المريض *</label><select id="prepPatient" name="patient_id" required><option value="">اختر المريض</option>${patients.map(p=>`<option value="${p.id}" ${s.patient_id===p.id?"selected":""}>${esc(p.full_name)} — ${esc(p.phone||"")}</option>`).join("")}</select></div>
+ <div class="field"><label>العمر</label><input id="prepAge" value="${calcAge(selectedPatient.date_of_birth)}" readonly></div>
+ <div class="field"><label>رقم الهاتف</label><input id="prepPhone" value="${esc(selectedPatient.phone||"")}" readonly></div>
+ <div class="field"><label>الطابق</label><input name="floor" value="${esc(s.floor||"")}"></div>
+ <div class="field"><label>رقم الطبلة</label><input name="bed_number" value="${esc(s.bed_number||"")}"></div>
+ <div class="field span2"><label>نوع العملية *</label><input name="procedure_name" required value="${esc(s.procedure_name||"")}" placeholder="نوع العملية"></div>
+ <div class="field"><label>الأخصائي / الجرّاح</label><input name="specialist_name" value="${esc(s.specialist_name||s.surgeon_name||"")}"></div>
+ <div class="field"><label>Fitness / الجاهزية</label><select name="fitness_status"><option value="">اختر الحالة</option>${["Fit","Not Fit","Pending","Needs Review"].map(v=>`<option value="${v}" ${s.fitness_status===v?"selected":""}>${v}</option>`).join("")}</select></div>
  <div class="field"><label>موعد العملية</label><input name="scheduled_at" type="datetime-local" value="${s.scheduled_at?new Date(new Date(s.scheduled_at).getTime()-new Date(s.scheduled_at).getTimezoneOffset()*60000).toISOString().slice(0,16):""}"></div>
  <div class="field"><label>المدة بالدقائق</label><input name="duration_minutes" type="number" min="1" value="${esc(s.duration_minutes||"")}"></div>
  <div class="field"><label>القاعة</label><input name="operation_room" value="${esc(s.operation_room||"")}"></div>
- <div class="field"><label>الحالة</label><select name="status">${["waiting","scheduled","confirmed","completed","cancelled"].map(v=>`<option value="${v}" ${s.status===v?"selected":""}>${statusLabel(v)}</option>`).join("")}</select></div>
- <div class="field span2"><label>ملاحظات ما قبل العملية</label><textarea name="preoperative_notes">${esc(s.preoperative_notes||"")}</textarea></div>
- <div class="field span2"><label>ملاحظات العملية</label><textarea name="operative_notes">${esc(s.operative_notes||"")}</textarea></div>
- <div class="field span2"><label>ملاحظات ما بعد العملية</label><textarea name="postoperative_notes">${esc(s.postoperative_notes||"")}</textarea></div></div>
- <div class="actions"><button type="submit">حفظ العملية</button>${s.id?`<button type="button" class="secondary" onclick="uploadDoc('${s.patient_id}','${s.id}')">رفع تقرير / تحليل</button>`:""}<button type="button" class="secondary" onclick="closeModal()">إلغاء</button></div></form>`}
-function openSurgery(s=null){if(!patients.length)return alert("أضف مريضاً أولاً قبل تسجيل العملية.");modal(s?"تعديل العملية":"إضافة موعد عملية",surgeryFields(s||{}));$("surgeryForm").onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;obj.duration_minutes=obj.duration_minutes?Number(obj.duration_minutes):null;obj.scheduled_at=obj.scheduled_at?new Date(obj.scheduled_at).toISOString():null;let q=s?db.from("surgeries").update(obj).eq("id",s.id):db.from("surgeries").insert(obj);const {error}=await q;if(error)return alert(error.message);closeModal();await refresh();render()}}
+ <div class="field span2"><label>تقرير التحضير / ملاحظات ما قبل العملية</label><textarea name="preoperative_notes">${esc(s.preoperative_notes||"")}</textarea></div>
+ <div class="field span2"><label>ملاحظات إضافية</label><textarea name="operative_notes">${esc(s.operative_notes||"")}</textarea></div>
+ </div><div class="actions">
+ <button type="submit">حفظ التحضير</button>
+ ${s.id?`<button type="button" onclick="setSurgeryDecision('${s.id}','confirmed')">تأكيد موعد العملية</button><button type="button" class="danger" onclick="setSurgeryDecision('${s.id}','cancelled')">إلغاء العملية</button><button type="button" class="secondary" onclick="uploadDoc('${s.patient_id}','${s.id}')">رفع تقرير / تحليل</button>`:""}
+ <button type="button" class="secondary" onclick="closeModal()">إغلاق</button>
+ </div></form>`;
+}
+function openSurgery(s=null){if(!patients.length)return alert("أضف مريضاً أولاً قبل تسجيل العملية.");modal(s?"تعديل تحضير العملية":"تحضير عملية جديدة",surgeryFields(s||{}));
+ const patientSelect=$("prepPatient");
+ if(patientSelect) patientSelect.addEventListener("change",()=>{
+  const p=patients.find(x=>x.id===patientSelect.value)||{};
+  $("prepAge").value=calcAge(p.date_of_birth);$("prepPhone").value=p.phone||"";
+ });
+ $("surgeryForm").onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;obj.surgeon_name=obj.specialist_name||null;obj.duration_minutes=obj.duration_minutes?Number(obj.duration_minutes):null;obj.scheduled_at=obj.scheduled_at?new Date(obj.scheduled_at).toISOString():null;let q=s?db.from("surgeries").update(obj).eq("id",s.id):db.from("surgeries").insert(obj);const {error}=await q;if(error)return alert(error.message);closeModal();await refresh();render()}}
 function editSurgery(id){openSurgery(surgeries.find(s=>s.id===id))}
+function setSurgeryDecision(id,status){
+ const label=status==="confirmed"?"تأكيد موعد العملية":"إلغاء العملية";
+ if(!confirm("هل تريد "+label+"؟")) return;
+ db.from("surgeries").update({status}).eq("id",id).eq("clinic_id",clinicId).then(async({error})=>{
+  if(error)return alert(error.message);
+  closeModal();await refresh();render();
+ });
+}
 async function uploadDoc(patientId,surgeryId){const root=$("modalRoot");root.innerHTML=`<div class="modal-back"><div class="modal"><div class="modal-head"><h2>رفع مستند طبي</h2><button class="secondary" onclick="closeModal()">×</button></div><form id="uploadForm"><div class="field"><label>اختر ملف PDF أو صورة</label><input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.webp" required></div><div class="field" style="margin-top:12px"><label>نوع المستند</label><select name="document_type"><option>Lab</option><option>Imaging</option><option>Consent</option><option>Medical report</option><option>Other</option></select></div><div class="actions"><button>رفع الملف</button></div></form></div></div>`;
  $("uploadForm").onsubmit=async e=>{e.preventDefault();const f=e.target.file.files[0];if(!f)return;const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=`${clinicId}/${patientId}/${Date.now()}_${safe}`;const up=await db.storage.from("medical-records").upload(path,f,{upsert:false});if(up.error)return alert(up.error.message);const ins=await db.from("medical_documents").insert({clinic_id:clinicId,patient_id:patientId,surgery_id:surgeryId,file_name:f.name,storage_path:path,document_type:e.target.document_type.value,uploaded_by:currentUser.id});if(ins.error)return alert("تم رفع الملف لكن تعذر تسجيله: "+ins.error.message);alert("تم رفع المستند بنجاح");closeModal()}}
 function modal(title,body){$("modalRoot").innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="secondary" onclick="closeModal()">×</button></div>${body}</div></div>`}
 function closeModal(){$("modalRoot").innerHTML=""}
-function go(p){page=p;$("sidebar").classList.remove("open");render()}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function go(p){page=p;render()}
+document.querySelectorAll(".main-nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMsg").classList.add("hidden");const {data,error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)return msg(error.message,true);await enter(data.user)});
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
-$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+
 $("langBtn").onclick=()=>{english=!english;document.documentElement.lang=english?"en":"ar";document.documentElement.dir=english?"ltr":"rtl";$("langBtn").textContent=english?"العربية":"English";render()};
 db.auth.onAuthStateChange((_event,session)=>{if(!session&&currentUser){currentUser=null;location.reload()}});
 boot();
