@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -36,7 +35,6 @@
   <button data-page="preparation">تحضير العمليات</button>
   <button data-page="appointments">مواعيد العمليات</button>
   <button data-page="history">سجل العمليات</button>
-  <button data-page="waiting">قائمة الانتظار</button>
  </nav>
  <main class="main"><section id="content" class="content"></section></main>
 </div>
@@ -73,18 +71,17 @@ async function refresh(){
  if(p.error) alert("Patients: "+p.error.message); else patients=p.data||[];
  if(s.error) alert("Surgeries: "+s.error.message); else surgeries=s.data||[];
 }
-const titles={dashboard:"لوحة التحكم",preparation:"تحضير العمليات",appointments:"مواعيد العمليات",patients:"المرضى",history:"سجل العمليات",waiting:"قائمة الانتظار"};
+const titles={dashboard:"لوحة التحكم",preparation:"تحضير العمليات",appointments:"مواعيد العمليات",patients:"المرضى",history:"سجل العمليات"};
 function render(){
  $("pageTitle").textContent=titles[page];
  document.querySelectorAll(".main-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="dashboard") dashboard(); if(page==="preparation") preparationPage(); if(page==="appointments") surgeryPage(false); if(page==="history") historyPage(); if(page==="waiting") surgeryPage(true);
+ if(page==="dashboard") dashboard(); if(page==="preparation") preparationPage(); if(page==="patients") patientPage(); if(page==="appointments") surgeryPage(false); if(page==="history") historyPage();
 }
 function dashboard(){
  const today=new Date().toDateString(), todayCount=surgeries.filter(x=>x.scheduled_at&&new Date(x.scheduled_at).toDateString()===today).length;
  $("content").innerHTML=`<div class="grid">
  <div class="stat"><div class="label">إجمالي المرضى</div><div class="n">${patients.length}</div><div class="small muted">Total patients</div></div>
  <div class="stat"><div class="label">عمليات اليوم</div><div class="n">${todayCount}</div><div class="small muted">Today's surgeries</div></div>
- <div class="stat"><div class="label">قائمة الانتظار</div><div class="n">${surgeries.filter(x=>x.status==="waiting").length}</div><div class="small muted">Waiting list</div></div>
  <div class="stat"><div class="label">عمليات مكتملة</div><div class="n">${surgeries.filter(x=>x.status==="completed").length}</div><div class="small muted">Completed</div></div></div>
  <div class="panel"><div class="row"><h2 class="grow">أقرب العمليات</h2><button onclick="go('appointments')">عرض الكل</button></div>${tableSurgeries(surgeries.filter(x=>x.status!=="cancelled").slice(0,8))}</div>
  <div class="notice">تنبيه: تأكد من مراجعة هوية المريض والموافقة والتقييم قبل العملية. هذا النظام أداة تنظيمية ولا يستبدل السجل الطبي المعتمد أو التحقق السريري.</div>`;
@@ -99,12 +96,12 @@ function tablePatients(rows){if(!rows.length)return `<div class="empty">لا ت�
 function patientFields(p={}){return `<form id="patientForm"><div class="form-grid">
  <div class="field span2"><label>الاسم الكامل *</label><input name="full_name" required value="${esc(p.full_name||"")}"></div>
  <div class="field"><label>رقم الهاتف</label><input name="phone" value="${esc(p.phone||"")}"></div>
- <div class="field"><label>تاريخ الميلاد</label><input name="date_of_birth" type="date" value="${esc(p.date_of_birth||"")}"></div>
+ <div class="field"><label>العمر (بالسنوات)</label><input name="age_years" type="number" min="0" max="120" inputmode="numeric" value="${p.date_of_birth?calcAge(p.date_of_birth).toString().replace(" سنة",""):""}" placeholder="مثلاً 35"></div>
  <div class="field"><label>الجنس</label><select name="gender"><option value="">—</option><option ${p.gender==="ذكر"?"selected":""}>ذكر</option><option ${p.gender==="أنثى"?"selected":""}>أنثى</option></select></div>
  <div class="field"><label>فصيلة الدم</label><select name="blood_group"><option value="">—</option>${["A+","A-","B+","B-","AB+","AB-","O+","O-"].map(v=>`<option ${p.blood_group===v?"selected":""}>${v}</option>`).join("")}</select></div>
  <div class="field span2"><label>الحساسية</label><textarea name="allergies">${esc(p.allergies||"")}</textarea></div>
  <div class="field span2"><label>التاريخ الطبي</label><textarea name="medical_history">${esc(p.medical_history||"")}</textarea></div></div><div class="actions"><button type="submit">حفظ الملف</button><button type="button" class="secondary" onclick="closeModal()">إلغاء</button></div></form>`}
-function openPatient(p=null){modal(p?"تعديل ملف المريض":"إضافة مريض",patientFields(p||{}));$("patientForm").onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;let q=p?db.from("patients").update(obj).eq("id",p.id):db.from("patients").insert(obj);const {error}=await q;if(error)return alert(error.message);closeModal();await refresh();render()}}
+function openPatient(p=null){modal(p?"تعديل ملف المريض":"إضافة مريض",patientFields(p||{}));$("patientForm").onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;obj.date_of_birth=ageToDob(obj.age_years);delete obj.age_years;let q=p?db.from("patients").update(obj).eq("id",p.id):db.from("patients").insert(obj);const {error}=await q;if(error)return alert(error.message);closeModal();await refresh();render()}}
 function editPatient(id){openPatient(patients.find(p=>p.id===id))}
 function surgeryPage(waiting){const rows=waiting?surgeries.filter(x=>x.status==="waiting"):surgeries.filter(x=>x.status!=="completed"&&x.status!=="cancelled");$("content").innerHTML=`<div class="toolbar"><button onclick="openSurgery()">＋ إضافة موعد عملية</button><select id="statusFilter"><option value="">كل الحالات</option>${["waiting","scheduled","confirmed","completed","cancelled"].map(s=>`<option value="${s}">${statusLabel(s)}</option>`).join("")}</select></div><div class="panel"><h2>${waiting?"قائمة انتظار العمليات":"جدول العمليات"}</h2><div id="surgeryTable">${tableSurgeries(rows)}</div></div>`;$("statusFilter").addEventListener("change",e=>{$("surgeryTable").innerHTML=tableSurgeries((waiting?surgeries.filter(x=>x.status==="waiting"):surgeries).filter(x=>!e.target.value||x.status===e.target.value))})}
 
@@ -151,24 +148,14 @@ function preparationTable(rows){
 }
 
 function historyPage(){const rows=surgeries.filter(x=>["completed","cancelled"].includes(x.status));$("content").innerHTML=`<div class="panel"><h2>العمليات السابقة (${rows.length})</h2>${tableSurgeries(rows)}</div>`}
+function ageToDob(age){if(age===undefined||age===null||String(age).trim()==="")return null;const n=Number(age);if(!Number.isFinite(n)||n<0||n>120)return null;const d=new Date();d.setFullYear(d.getFullYear()-Math.floor(n));return d.toISOString().slice(0,10)}
 function surgeryFields(s={}){
  const selectedPatient=patients.find(p=>p.id===s.patient_id)||{};
  return `<form id="surgeryForm"><div class="form-grid">
- <div class="field span2"><label>اسم المريض *</label>
- <div class="row"><select id="prepPatient" name="patient_id" required style="flex:1"><option value="">اختر المريض</option>${patients.map(p=>`<option value="${p.id}" ${s.patient_id===p.id?"selected":""}>${esc(p.full_name)} — ${esc(p.phone||"")}</option>`).join("")}</select>
- <button type="button" class="secondary" onclick="toggleQuickPatient()">＋ مريض جديد</button></div></div>
- <div id="quickPatientPanel" class="field span2 hidden" style="border:1px solid var(--line);border-radius:12px;padding:13px;background:#f8fbfc">
- <strong>إضافة مريض جديد</strong>
- <div class="form-grid" style="margin-top:10px">
- <div class="field span2"><label>اسم المريض *</label><input id="quickPatientName" placeholder="الاسم الكامل"></div>
- <div class="field"><label>رقم الهاتف</label><input id="quickPatientPhone" type="tel" placeholder="رقم الهاتف"></div>
- <div class="field"><label>تاريخ الميلاد</label><input id="quickPatientDob" type="date"></div>
- <div class="field"><label>الجنس</label><select id="quickPatientGender"><option value="">—</option><option>ذكر</option><option>أنثى</option></select></div>
- </div>
- <div class="actions"><button type="button" onclick="saveQuickPatient()">حفظ واختيار المريض</button><button type="button" class="secondary" onclick="toggleQuickPatient(false)">إلغاء</button></div>
- </div>
- <div class="field"><label>العمر</label><input id="prepAge" value="${calcAge(selectedPatient.date_of_birth)}" readonly></div>
- <div class="field"><label>رقم الهاتف</label><input id="prepPhone" value="${esc(selectedPatient.phone||"")}" readonly></div>
+ <div class="field span2"><label>اسم المريض *</label><input id="newPatientName" required value="${esc(selectedPatient.full_name||"")}" placeholder="اكتب اسم المريض"></div>
+ <div class="field"><label>رقم الهاتف</label><input id="newPatientPhone" type="tel" value="${esc(selectedPatient.phone||"")}" placeholder="رقم الهاتف"></div>
+ <div class="field"><label>العمر (بالسنوات)</label><input id="newPatientAge" type="number" min="0" max="120" inputmode="numeric" value="${selectedPatient.date_of_birth?String(calcAge(selectedPatient.date_of_birth)).replace(" سنة",""):""}" placeholder="اكتب العمر"></div>
+ <div class="field"><label>الجنس</label><select id="newPatientGender"><option value="">اختر الجنس</option><option ${selectedPatient.gender==="ذكر"?"selected":""}>ذكر</option><option ${selectedPatient.gender==="أنثى"?"selected":""}>أنثى</option></select></div>
  <div class="field"><label>الطابق</label><input name="floor" value="${esc(s.floor||"")}"></div>
  <div class="field"><label>رقم الطبلة</label><input name="bed_number" value="${esc(s.bed_number||"")}"></div>
  <div class="field span2"><label>نوع العملية *</label><input name="procedure_name" required value="${esc(s.procedure_name||"")}" placeholder="نوع العملية"></div>
@@ -179,36 +166,19 @@ function surgeryFields(s={}){
  <div class="field"><label>القاعة</label><input name="operation_room" value="${esc(s.operation_room||"")}"></div>
  <div class="field span2"><label>تقرير التحضير / ملاحظات ما قبل العملية</label><textarea name="preoperative_notes">${esc(s.preoperative_notes||"")}</textarea></div>
  <div class="field span2"><label>ملاحظات إضافية</label><textarea name="operative_notes">${esc(s.operative_notes||"")}</textarea></div>
- </div><div class="actions">
- <button type="submit">حفظ التحضير</button>
+ </div><div class="actions"><button type="submit">حفظ التحضير</button>
  ${s.id?`<button type="button" onclick="setSurgeryDecision('${s.id}','confirmed')">تأكيد موعد العملية</button><button type="button" class="danger" onclick="setSurgeryDecision('${s.id}','cancelled')">إلغاء العملية</button><button type="button" class="secondary" onclick="uploadDoc('${s.patient_id}','${s.id}')">رفع تقرير / تحليل</button>`:""}
- <button type="button" class="secondary" onclick="closeModal()">إغلاق</button>
- </div></form>`;
-}
-function toggleQuickPatient(show){
- const panel=$("quickPatientPanel"); if(!panel)return;
- panel.classList.toggle("hidden",show===undefined?!panel.classList.contains("hidden"):!show);
-}
-async function saveQuickPatient(){
- const full_name=$("quickPatientName")?.value.trim();
- if(!full_name){alert("يرجى إدخال اسم المريض");return}
- const obj={clinic_id:clinicId,full_name,phone:$("quickPatientPhone").value.trim()||null,date_of_birth:$("quickPatientDob").value||null,gender:$("quickPatientGender").value||null};
- const {data,error}=await db.from("patients").insert(obj).select().single();
- if(error){alert("تعذر حفظ المريض: "+error.message);return}
- patients.unshift(data);
- const select=$("prepPatient");
- const option=document.createElement("option");option.value=data.id;option.textContent=data.full_name+" — "+(data.phone||"");select.appendChild(option);select.value=data.id;
- $("prepAge").value=calcAge(data.date_of_birth);$("prepPhone").value=data.phone||"";
- toggleQuickPatient(false);
- alert("تمت إضافة المريض واختياره للعملية");
+ <button type="button" class="secondary" onclick="closeModal()">إغلاق</button></div></form>`;
 }
 function openSurgery(s=null){modal(s?"تعديل تحضير العملية":"تحضير عملية جديدة",surgeryFields(s||{}));
- const patientSelect=$("prepPatient");
- if(patientSelect) patientSelect.addEventListener("change",()=>{
-  const p=patients.find(x=>x.id===patientSelect.value)||{};
-  $("prepAge").value=calcAge(p.date_of_birth);$("prepPhone").value=p.phone||"";
- });
- $("surgeryForm").onsubmit=async e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;obj.surgeon_name=obj.specialist_name||null;obj.duration_minutes=obj.duration_minutes?Number(obj.duration_minutes):null;obj.scheduled_at=obj.scheduled_at?new Date(obj.scheduled_at).toISOString():null;let q=s?db.from("surgeries").update(obj).eq("id",s.id):db.from("surgeries").insert(obj);const {error}=await q;if(error)return alert(error.message);closeModal();await refresh();render()}}
+ $("surgeryForm").onsubmit=async e=>{e.preventDefault();const full_name=$("newPatientName").value.trim();if(!full_name)return alert("يرجى كتابة اسم المريض");const age=$("newPatientAge").value; if(age===""||Number(age)<0||Number(age)>120)return alert("يرجى إدخال عمر صحيح");
+ const patientObj={clinic_id:clinicId,full_name,phone:$("newPatientPhone").value.trim()||null,date_of_birth:ageToDob(age),gender:$("newPatientGender").value||null};
+ let patientId=s?.patient_id;let patientResult;
+ if(patientId){patientResult=await db.from("patients").update(patientObj).eq("id",patientId).select().single()}else{patientResult=await db.from("patients").insert(patientObj).select().single()}
+ if(patientResult.error)return alert("تعذر حفظ بيانات المريض: "+patientResult.error.message);
+ const savedPatient=patientResult.data;const oldIndex=patients.findIndex(p=>p.id===savedPatient.id);if(oldIndex>=0)patients[oldIndex]=savedPatient;else patients.unshift(savedPatient);
+ const obj=Object.fromEntries(new FormData(e.target));obj.clinic_id=clinicId;obj.patient_id=savedPatient.id;obj.surgeon_name=obj.specialist_name||null;obj.duration_minutes=obj.duration_minutes?Number(obj.duration_minutes):null;obj.scheduled_at=obj.scheduled_at?new Date(obj.scheduled_at).toISOString():null;
+ const q=s?db.from("surgeries").update(obj).eq("id",s.id):db.from("surgeries").insert(obj);const {error}=await q;if(error)return alert("تم حفظ المريض لكن تعذر حفظ العملية: "+error.message);closeModal();await refresh();render()}}
 function editSurgery(id){openSurgery(surgeries.find(s=>s.id===id))}
 function setSurgeryDecision(id,status){
  const label=status==="confirmed"?"تأكيد موعد العملية":"إلغاء العملية";
@@ -231,122 +201,3 @@ $("langBtn").onclick=()=>{english=!english;document.documentElement.lang=english
 db.auth.onAuthStateChange((_event,session)=>{if(!session&&currentUser){currentUser=null;location.reload()}});
 boot();
 </script></body></html>
-
-<!-- احذف زر المرضى من القائمة -->
-<nav class="main-nav">
-  <button class="active" data-page="dashboard">الرئيسية</button>
-  <button data-page="preparation">تحضير العمليات</button>
-  <button data-page="appointments">مواعيد العمليات</button>
-  <button data-page="history">سجل العمليات</button>
-  <button data-page="waiting">قائمة الانتظار</button>
-</nav>
-
-<!-- داخل نموذج العملية: اختيار المريض وإضافة مريض جديد -->
-<div class="field span2">
-  <label>اسم المريض *</label>
-  <div class="row">
-    <select id="prepPatient" name="patient_id" required style="flex:1">
-      <option value="">اختر المريض</option>
-      ${patients.map(p=>`
-        <option value="${p.id}">
-          ${esc(p.full_name)} — ${esc(p.phone||"")}
-        </option>
-      `).join("")}
-    </select>
-    <button type="button" class="secondary"
-      onclick="toggleQuickPatient()">
-      ＋ مريض جديد
-    </button>
-  </div>
-</div>
-
-<div id="quickPatientPanel" class="field span2 hidden">
-  <strong>إضافة مريض جديد</strong>
-  <div class="form-grid">
-    <div class="field span2">
-      <label>اسم المريض *</label>
-      <input id="quickPatientName" placeholder="الاسم الكامل">
-    </div>
-    <div class="field">
-      <label>رقم الهاتف</label>
-      <input id="quickPatientPhone" type="tel">
-    </div>
-    <div class="field">
-      <label>تاريخ الميلاد</label>
-      <input id="quickPatientDob" type="date">
-    </div>
-    <div class="field">
-      <label>الجنس</label>
-      <select id="quickPatientGender">
-        <option value="">—</option>
-        <option>ذكر</option>
-        <option>أنثى</option>
-      </select>
-    </div>
-  </div>
-  <div class="actions">
-    <button type="button" onclick="saveQuickPatient()">
-      حفظ واختيار المريض
-    </button>
-    <button type="button" class="secondary"
-      onclick="toggleQuickPatient(false)">إلغاء</button>
-  </div>
-</div>
-
-<script>
-function toggleQuickPatient(show){
-  const panel=document.getElementById("quickPatientPanel");
-  if(!panel)return;
-  panel.classList.toggle(
-    "hidden",
-    show===undefined
-      ? !panel.classList.contains("hidden")
-      : !show
-  );
-}
-
-async function saveQuickPatient(){
-  const full_name=document.getElementById("quickPatientName").value.trim();
-
-  if(!full_name){
-    alert("يرجى إدخال اسم المريض");
-    return;
-  }
-
-  const obj={
-    clinic_id:clinicId,
-    full_name,
-    phone:document.getElementById("quickPatientPhone").value.trim()||null,
-    date_of_birth:document.getElementById("quickPatientDob").value||null,
-    gender:document.getElementById("quickPatientGender").value||null
-  };
-
-  const {data,error}=await db
-    .from("patients")
-    .insert(obj)
-    .select()
-    .single();
-
-  if(error){
-    alert("تعذر حفظ المريض: "+error.message);
-    return;
-  }
-
-  patients.unshift(data);
-
-  const select=document.getElementById("prepPatient");
-  const option=document.createElement("option");
-
-  option.value=data.id;
-  option.textContent=data.full_name+" — "+(data.phone||"");
-
-  select.appendChild(option);
-  select.value=data.id;
-
-  document.getElementById("prepAge").value=calcAge(data.date_of_birth);
-  document.getElementById("prepPhone").value=data.phone||"";
-
-  toggleQuickPatient(false);
-  alert("تمت إضافة المريض واختياره للعملية");
-}
-</script>
